@@ -1,0 +1,46 @@
+from collections import Counter
+def most_frequent_letters(s, n):
+    '''
+    Returns the top n moost common letters in string s
+    ''' 
+    ctr = Counter(c for c in s if c.isalpha())
+    most_common_letters = [x[0] for x in ctr.most_common(n)]
+    sorted_letters = sorted(most_common_letters)
+
+    return sorted_letters
+    
+
+def most_frequent_letters_1(s: str, n: int) -> list:
+    freq = {}
+    for char in s:
+        if char.isalpha():  
+            if char in freq:
+                freq[char] += 1
+            else:
+                freq[char] = 1
+
+    sorted_chars = sorted(freq.items(), key=lambda x: x[1], reverse=True)
+    result = []
+     
+    for i in range(min(n, len(sorted_chars))):
+        result.append(sorted_chars[i][0])
+
+    return result
+
+
+def most_frequent_letters_2(s: str, n: int) -> list:
+   frequency = Counter(c for c in s if c.isalpha())
+
+   most_common = frequency.most_common(n)
+
+   return [char for char, _ in most_common]
+
+test1 = most_frequent_letters("abrakadabra", 2)
+test2 = most_frequent_letters_1("abrakadabra", 2)
+test3 = most_frequent_letters_2("abrakadabra", 2)
+print("Test 1:", test1, test2, test3)  # expected output for all -> ['a', 'b']
+
+test4 = most_frequent_letters("mississippi", 3)
+test5 = most_frequent_letters_1("mississippi", 3)
+test6 = most_frequent_letters_2("mississippi", 3)
+print("Test 2:", test4, test5, test6)  # expected output for all -> ['i', 's', 'p']
